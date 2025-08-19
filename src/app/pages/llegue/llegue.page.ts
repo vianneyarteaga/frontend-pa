@@ -1,0 +1,65 @@
+import { Component, OnInit } from '@angular/core';
+import { Storage } from '@ionic/storage-angular';
+import { ApiService } from 'src/app/service/api.service';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-llegue',
+  templateUrl: './llegue.page.html',
+  styleUrls: ['./llegue.page.scss'],
+  standalone: false,
+})
+export class LleguePage implements OnInit {
+  user: any;
+  //  alumno: any;
+  // pa: any = null;
+  // paNombreCompleto = '';
+
+  constructor(private api: ApiService,
+    private storage: Storage, private route: Router
+  ) { }
+
+    async ngOnInit() {
+      const token = await this.storage.get('token');
+      this.user = await this.api.getMe(token);
+    }
+
+    cancelarLlegada() {
+      this.route.navigate(['/alumnos']);
+    }
+
+    goAlmunos() {
+      this.route.navigate(['/alumnos']);
+    }
+
+    //cerrar sesion
+    async cerrarSesion() {
+      await this.api.logout();
+      this.route.navigateByUrl('/login', { replaceUrl: true });
+    }
+
+ }
+
+
+ //   async ngOnInit() {
+//     // alumno desde navegación
+//     const nav = this.route.getCurrentNavigation();
+//     this.alumno = nav?.extras?.state?.alumno;
+
+//     await this.storage.create();
+//     const token = await this.storage.get('token');
+//     if (!token) { this.route.navigateByUrl('/login'); return; }
+
+//     // trae PA (usuario actual)
+//     try {
+//       this.pa = await this.api.getMe(token);
+//       this.paNombreCompleto =
+//         (this.pa?.nombre && this.pa?.apellido) ? `${this.pa.nombre} ${this.pa.apellido}` :
+//         (this.pa?.fullName || this.pa?.nombre_completo || this.pa?.username || 'Usuario');
+//     } catch {
+//       this.paNombreCompleto = 'Usuario';
+//     }
+
+//     // si no hay alumno, vuelve a lista
+//     if (!this.alumno) this.route.navigate(['/alumnos']);
+//   }

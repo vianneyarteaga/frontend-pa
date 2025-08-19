@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Toolbar */
+ion-toolbar {
+  --background: linear-gradient(135deg, #6d2d86, #f72585);
+  --color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Lista */
+ion-list {
+  background: #000;
+}
+
+ion-item {
+  --background: #111;
+  --border-color: #222;
+  --color: #fff;
+  border-radius: 12px;
+  margin: 8px 12px;
+  padding: 6px;
+}
+
+ion-avatar img {
+  border-radius: 50%;
+  border: 2px solid #f72585;
+}
+
+ion-label h2 {
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+ion-label p {
+  font-size: 14px;
+  color: #bbb;
+  margin: 0;
+}
+
+ion-icon[slot="end"] {
+  color: #f72585;
+}
+
+/* Mensaje sin alumnos */
+.no-alumnos {
+  text-align: center;
+  margin-top: 25vh;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.no-alumnos ion-icon {
+  font-size: 42px;
+  color: #f72585;
+  margin-bottom: 8px;
+}
+
+/* Spinner */
+.spinner-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}

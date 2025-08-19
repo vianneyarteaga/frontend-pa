@@ -1,0 +1,175 @@
+import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { Storage } from '@ionic/storage-angular';
+import axios from 'axios';
+//import axios, { AxiosHeaders } from 'axios';
+// import axios, { AxiosRequestConfig } from 'axios';
+import { ToastController } from '@ionic/angular';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+  private url= environment.urlapi;
+
+  constructor(
+    private storage: Storage,
+    private toastController: ToastController) {
+    this.storage.create();
+  }
+
+
+  //Para iniciar sesion
+  async login(data: any) {
+    const res = await axios.post(this.url + '/auth/local', data);
+    return res.data; // devuelve jwt y user
+  }
+  // ------------------------------
+  // USUARIO AUTENTICADO
+  // ------------------------------
+  async getMe(token: string) {
+    const res = await axios.get(this.url + '/users/me?populate=*', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    return res.data;
+  }
+
+  // ------------------------------
+  // ALUMNOS ASIGNADOS PARA PA
+  // ------------------------------
+  async getAlumnosAsignados(token: string, pagina: number = 1, porPagina: number = 25) {
+    const start = (pagina - 1) * porPagina;
+    const url = `${this.url}/alumnos?populate[foto]=true&pagination[limit]=${porPagina}&pagination[start]=${start}`;
+
+    const res: any = await axios.get(url, {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+
+    return res.data.data; 
+  }
+
+  // ------------------------------
+  // REGISTRAR LLEGADA
+  // ------------------------------
+  async registrarLlegada(token: string, alumnoId: string) {
+    const res = await axios.post(this.url + '/llegadas', {
+      data: { alumno: alumnoId, estado: 'En camino' }
+    }, {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    return res.data;
+  }
+
+  // ------------------------------
+  // CANCELAR LLEGADA
+  // ------------------------------
+  async cancelarLlegada(token: string, llegadaId: string) {
+    const res = await axios.put(this.url + `/llegadas/${llegadaId}`, {
+      data: { estado: 'Cancelada' }
+    }, {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    return res.data;
+  }
+
+  // ------------------------------
+  // TOKEN STORAGE
+  // ------------------------------
+  async saveToken(token: string) {
+    await this.storage.set('token', token);
+  }
+
+  async getToken() {
+    return await this.storage.get('token');
+  }
+
+
+  // ------------------------------
+  // TOASTS
+  // ------------------------------
+  async presentToast(message: string, color: string = 'dark') {
+    const toast = await this.toastController.create({
+      message,
+      duration: 2500,
+      position: 'bottom',
+      color,
+    });
+    toast.present();
+  }
+
+  //Cerrar sesion
+  async logout() {
+    await this.storage.remove('token');
+  }
+
+}
+//   //obtener usuario autenticado
+//   async getMe(token: string) {
+//     const res = await axios.get(this.url + '/users/me?populate=*', {
+//       headers: { Authorization: 'Bearer ' + token }
+//     });
+//     return res.data;
+//   }
+
+
+// //obtener alumnos de PA
+//   async getAlumnosAsignados(token: string, pagina: number = 1, porPagina: number = 20) {
+//     const start = (pagina - 1) * porPagina;
+//     const url = `${this.url}/alumnos?populate[foto]=true&populate[persona_autorizadas][populate][0]=foto&pagination[limit]=${porPagina}&pagination[start]=${start}`;
+
+//     const res: any = await axios.get(url, {
+//       headers: { Authorization: 'Bearer ' + token }
+//     });
+//     return res.data.data;
+//   }
+
+
+//   //llegada
+//   async registrarLlegada(token: string, alumnoId: string) {
+//     const res = await axios.post(this.url + '/llegadas', {
+//       data: { alumno: alumnoId, estado: 'En camino' }
+//     }, {
+//       headers: { Authorization: 'Bearer ' + token }
+//     });
+//     return res.data;
+//   }
+
+//   //cancelar llegada
+//   async cancelarLlegada(token: string, llegadaId: string) {
+//     const res = await axios.put(this.url + `/llegadas/${llegadaId}`, {
+//       data: { estado: 'Cancelada' }
+//     }, {
+//       headers: { Authorization: 'Bearer ' + token }
+//     });
+//     return res.data;
+//   }
+
+
+//   //guardar token
+//   async saveToken(token: string) {
+//     await this.storage.set('token', token);
+//   }
+
+//   //leer token
+//   async getToken() {
+//     return await this.storage.get('token');
+//   }
+
+//   //para cerrar sesion
+//   async logout() {
+//     await this.storage.remove('token');
+//     this.presentToast('Sesión cerrada', 'success');
+//   }
+
+
+//   //mostrar mensaje
+//   async presentToast(message: string, color: string = 'dark') {
+//     const toast = await this.toastController.create({
+//       message,
+//       duration: 2500,
+//       position: 'bottom',
+//       color,
+//     });
+//     toast.present();
+//   }

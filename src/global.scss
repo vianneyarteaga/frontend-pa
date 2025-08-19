@@ -35,3 +35,48 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+// @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+// /* Utilidad de fondo degradado para TODAS las vistas */
+// .app-gradient {
+//   position: relative;
+//   min-height: 100%;
+//   background: linear-gradient(
+//     135deg,
+//     #1a1a1a 0%,
+//     #aa62b3 12%,
+//     #6d2d86 32%,
+//     #ee5e9f 48%,
+//     #f72585 100%
+//   );
+// }
+
+// /* Hace el content transparente para que se vea el degradado */
+// ion-content {
+//   --background: transparent;
+// }
+
+// /* Toolbar oscuro translúcido (como en mockup) */
+// .toolbar-dark {
+//   --background: rgba(26, 26, 26, 0.85);
+//   --color: #fff;
+//   --border-color: transparent;
+//   backdrop-filter: blur(4px);
+// }
+
+// /* Botón primario estilo “Entrar/Confirmado” */
+// .btn-primary-gradient {
+//   --background: linear-gradient(90deg, var(--brand-pink), var(--brand-magenta));
+//   --color: #fff;
+//   --border-radius: 14px;
+//   font-weight: 700;
+// }
+
+// /* Botón redondeado “Cancelar” (coral) */
+// .btn-cancel {
+//   --background: #e85c58;
+//   --color: #fff;
+//   --border-radius: 999px;
+//   font-weight: 700;
+// }
