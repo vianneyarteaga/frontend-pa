@@ -1,111 +1,10 @@
-// .login-background {
-//  --background: linear-gradient(135deg, #aa62b3 0%, #f72585 50%, #1a1a1a 100%);
-// }
-
-// // .login-gradient {
-// // --background: linear-gradient(to bottom, #1a1a1a 50%);
-// //  }
-
-// .login-wrapper {
-//    display: flex;
-//    flex-direction: column;
-//    justify-content: center;
-//    padding: 0 24px;
-//    height: 100%;
-//  }
-
-//  .login-title {
-//    font-family: 'Inter', sans-serif;
-//    font-size: 28px;
-//    text-align: center;
-//    color: white;
-//    margin-bottom: 40px;
-//  }
-
-//  .login-input {
-//    --background: #382933;
-//    --color: B89EAD;
-//   --placeholder-color: #aaa;
-//    --border-radius: 10px;
-//    margin-bottom: 20px;
-//    padding-left: 12px;
-//  }
-
-//  .login-button {
-//    --background: #f72585;
-//    --color: white;
-//    --border-radius: 10px;
-//    font-weight: bold;
-//    font-size: 16px;
-//    text-transform: none;
-//  }
-
-//  .btn-login {
-//    margin-top: 20px;
-//    --background: #aa62b3;
-//    font-weight: bold;
-//    font-size: 1rem;
-//  }
-
-
-
-//  .login-background {
-//    --background: linear-gradient(135deg, #aa62b3 0%, #f72585 50%, #1a1a1a 100%);
-//  }
-
-// // .login-gradient {
-// //   --background: linear-gradient(to bottom, #1a1a1a 50%);
-// // }
-
-// .login-wrapper {
-//   display: flex;
-//   flex-direction: column;
-//   justify-content: center;
-//   padding: 0 24px;
-//   height: 100%;
-// }
-
-// .login-title {
-//   font-family: 'Inter', sans-serif;
-//   font-size: 28px;
-//   text-align: center;
-//   color: white;
-//   margin-bottom: 40px;
-// }
-
-// .login-input {
-//   --background: #2c2c2c;
-//   --color: white;
-//   --placeholder-color: #aaa;
-//   --border-radius: 10px;
-//   margin-bottom: 20px;
-//   padding-left: 12px;
-// }
-
-// .login-button {
-//   --background: #f72585;
-//   --color: white;
-//   --border-radius: 10px;
-//   font-weight: bold;
-//   font-size: 16px;
-//   text-transform: none;
-// }
-
-// .btn-login {
-//   margin-top: 20px;
-//   --background: #ac22a0;
-//   font-weight: bold;
-//   font-size: 1rem;
-// }
-
-/* Si quieres la fuente 'Inter' aquí mismo la importas (o en global.scss) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
 :host {
   display: block;
 }
 
-/* fondo degradado ¿*/
+/* Fondo degradado */
 .login-background {
   background: linear-gradient(
     135deg,
@@ -120,9 +19,9 @@
   --ion-background-color: transparent;
 }
 
-/* zona superior (muestra el degradado, pd: no mover) */
+/* Zona superior (mitad superior) */
 .login-top {
-  height: 50vh; /* mitad superior */
+  height: 50vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -147,13 +46,13 @@
   color: rgba(255,255,255,0.85);
 }
 
-/* Panel inferior negro (mitad inferior, no tanto la vdd) */
+/* Panel inferior negro */
 .login-bottom {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 60vh; /* tamaño  */
+  height: 60vh;
   background: #000;
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;
@@ -173,7 +72,7 @@
   justify-content: center;
 }
 
-/* Inputs: contraste sobre fondo negro */
+/* Inputs */
 .login-input {
   --background: #382933;
   --placeholder-color: #bdb0b8;
@@ -197,7 +96,7 @@
   height: 48px;
 }
 
-/* Ajustes responsivos si hace falta */
+/* Responsivo */
 @media (min-width: 600px) {
   .login-wrapper {
     width: 420px;

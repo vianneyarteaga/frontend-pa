@@ -80,3 +80,46 @@
 //   --border-radius: 999px;
 //   font-weight: 700;
 // }
+
+/* Estilos globales para ion-alert */
+.custom-alert {
+  --width: 95%;
+  --max-width: 400px;
+  --border-radius: 16px;
+  --background: #fff;
+
+  .alert-title {
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    color: #6d2d86;
+  }
+
+  .alert-input {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px;
+    margin: 6px 0;
+    font-size: 16px;
+  }
+
+  .alert-button {
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  .alert-button-role-cancel {
+    color: #999;
+  }
+
+  .alert-button:nth-child(2) {
+    color: #6d2d86;
+  }
+}
+
+.custom-alert .alert-message {
+  font-size: 14px;
+  margin-top: -10px;
+  color: #907492;
+  text-align: center;
+}

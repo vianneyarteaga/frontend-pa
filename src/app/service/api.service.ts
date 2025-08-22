@@ -2,8 +2,6 @@ import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { Storage } from '@ionic/storage-angular';
 import axios from 'axios';
-//import axios, { AxiosHeaders } from 'axios';
-// import axios, { AxiosRequestConfig } from 'axios';
 import { ToastController } from '@ionic/angular';
 
 
@@ -20,19 +18,22 @@ export class ApiService {
   }
 
 
-  //Para iniciar sesion
+  // ------------------------------
+  // INICIAR SESION
+  // ------------------------------
   async login(data: any) {
     const res = await axios.post(this.url + '/auth/local', data);
     return res.data; // devuelve jwt y user
   }
+
   // ------------------------------
   // USUARIO AUTENTICADO
   // ------------------------------
-  async getMe(token: string) {
-    const res = await axios.get(this.url + '/users/me?populate=*', {
-      headers: { Authorization: 'Bearer ' + token }
-    });
-    return res.data;
+   async getMe(token: string) {
+     const res = await axios.get(this.url + '/users/me?populate=*', {
+       headers: { Authorization: 'Bearer ' + token }
+     });
+     return res.data;
   }
 
   // ------------------------------
@@ -46,7 +47,7 @@ export class ApiService {
       headers: { Authorization: 'Bearer ' + token }
     });
 
-    return res.data.data; 
+    return res.data.data;
   }
 
   // ------------------------------
@@ -54,7 +55,7 @@ export class ApiService {
   // ------------------------------
   async registrarLlegada(token: string, alumnoId: string) {
     const res = await axios.post(this.url + '/llegadas', {
-      data: { alumno: alumnoId, estado: 'En camino' }
+      data: { alumno: alumnoId, estado: 'Llegando' } // <- estado inicial
     }, {
       headers: { Authorization: 'Bearer ' + token }
     });
@@ -64,13 +65,14 @@ export class ApiService {
   // ------------------------------
   // CANCELAR LLEGADA
   // ------------------------------
-  async cancelarLlegada(token: string, llegadaId: string) {
-    const res = await axios.put(this.url + `/llegadas/${llegadaId}`, {
-      data: { estado: 'Cancelada' }
-    }, {
-      headers: { Authorization: 'Bearer ' + token }
-    });
-    return res.data;
+
+   async cancelarLlegada(token: string, llegadaId: string) {
+     const res = await axios.put(this.url + `/llegadas/${llegadaId}`, {
+       data: { estado: 'Cancelada' }
+     }, {
+       headers: { Authorization: 'Bearer ' + token }
+     });
+     return res.data;
   }
 
   // ------------------------------
@@ -98,12 +100,45 @@ export class ApiService {
     toast.present();
   }
 
+  // ------------------------------
+  // CAMBIAR CONTRASEÑA
+  // ------------------------------
+async changePassword(token: string, currentPassword: string, newPassword: string) {
+  const res = await axios.post(this.url + '/auth/change-password', {
+    currentPassword,
+    // newPassword
+    password: newPassword,
+    passwordConfirmation: newPassword
+  }, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  return res.data;
+}
+
   //Cerrar sesion
   async logout() {
     await this.storage.remove('token');
+    this.presentToast('Sesión cerrada', 'success');
   }
 
 }
+
+  //persona autorizada
+// async getPersonaAutorizada(token: string) {
+//   try {
+//     const res: any = await axios.get(`${this.url}/persona-autorizadas`, {
+//       headers: { Authorization: `Bearer ${token}` }
+//     });
+
+//     // Devuelve null safe
+//     return res.data.data || null;
+//   } catch (err) {
+//     console.error('Error fetching PersonaAutorizada:', err);
+//     throw err;
+//   }
+// }
+
+
 //   //obtener usuario autenticado
 //   async getMe(token: string) {
 //     const res = await axios.get(this.url + '/users/me?populate=*', {

@@ -43,9 +43,9 @@ export class AlumnosPage implements OnInit {
     }
   }
 
-  irLlegue(alumno: any) {
-    this.route.navigate(['/llegue'], { state: { alumno } });
-  }
+irLlegue(alumno: any) {
+  this.route.navigate(['/llegue'], { state: { alumno } }); 
+}
 
   //cerrar sesion
   async cerrarSesion() {

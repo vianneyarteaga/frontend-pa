@@ -11,6 +11,8 @@ import { Router } from '@angular/router';
 })
 export class LleguePage implements OnInit {
   user: any;
+  // llegadaId: string = ''; // ID de la llegada a cancelar
+  // token: string = '';
   //  alumno: any;
   // pa: any = null;
   // paNombreCompleto = '';
@@ -19,27 +21,59 @@ export class LleguePage implements OnInit {
     private storage: Storage, private route: Router
   ) { }
 
-    async ngOnInit() {
-      const token = await this.storage.get('token');
-      this.user = await this.api.getMe(token);
-    }
+// async ngOnInit() {
+//   const token = await this.storage.get('token');
+//   this.user = await this.api.getMe(token);
 
-    cancelarLlegada() {
-      this.route.navigate(['/alumnos']);
-    }
+//   // Recibir datos de navegación
+//   const state = history.state;
+//   if (state.llegadaId) {
+//     this.llegadaId = state.llegadaId;
+//   } else {
+//     console.error('No se encontró llegadaId');
+//   }
+// }
 
-    goAlmunos() {
-      this.route.navigate(['/alumnos']);
-    }
+//   // Cancelar llegada
+// async cancelarLlegada() {
+//   const token = await this.storage.get('token');
+//   if (!this.llegadaId) return this.api.presentToast('No se pudo cancelar la llegada', 'danger');
+
+//   await this.api.cancelarLlegada(token, this.llegadaId);
+//   this.api.presentToast('Aviso cancelado', 'warning');
+//   this.route.navigate(['/alumnos']);
+// }
+
+
+//   goAlumnos() {
+//     this.route.navigate(['/alumnos']);
+//   }
+
+//   async cerrarSesion() {
+//     await this.api.logout();
+//     this.route.navigateByUrl('/login', { replaceUrl: true });
+//   }
+// }
+
+     async ngOnInit() {
+       const token = await this.storage.get('token');
+       this.user = await this.api.getMe(token);
+     }
+
+     cancelarLlegada() {
+       this.route.navigate(['/alumnos']);
+     }
+
+     goAlmunos() {
+       this.route.navigate(['/alumnos']);
+     }
 
     //cerrar sesion
-    async cerrarSesion() {
+     async cerrarSesion() {
       await this.api.logout();
-      this.route.navigateByUrl('/login', { replaceUrl: true });
+       this.route.navigateByUrl('/login', { replaceUrl: true });
+     }
     }
-
- }
-
 
  //   async ngOnInit() {
 //     // alumno desde navegación

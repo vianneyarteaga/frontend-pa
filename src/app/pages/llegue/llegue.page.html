@@ -1,4 +1,4 @@
-<ion-header>
+<!-- <ion-header>
   <ion-toolbar>
     <ion-title>Llegué</ion-title>
     <ion-buttons slot="end">
@@ -13,23 +13,52 @@
 <ion-content>
   <div class="llegue-container">
     <h1>{{ user?.username }}</h1>
-    <p>Su llegada ha sido registrada</p>
+    <p>En camino, el Docente ha sido notificado.</p>
     <ion-button expand="block" color="danger" (click)="cancelarLlegada()">Cancelar</ion-button>
   </div>
-</ion-content>
+</ion-content> -->
 
 <!-- Barra inferior -->
-<ion-footer class="bottom-bar">
+<!-- <ion-footer class="bottom-bar">
   <button class="btn-home" (click)="goAlmunos()">
     <ion-icon name="people-outline"></ion-icon>
     <span>Estudiantes</span>
   </button>
-</ion-footer>
+</ion-footer> -->
 
-<!-- <ion-content>
-  <div class="llegue-container">
-    <h1>{{ pa?.nombre }} {{ pa?.apellido }}</h1>
-    <p>Su hijo a sido notificado</p>
-    <ion-button expand="block" color="danger" (click)="cancelar()">Cancelar</ion-button>
-  </div>
-</ion-content> -->
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Llegué</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid class="llegue-container">
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size="12" size-sm="8" size-md="6" size-lg="4">
+        <h1 class="ion-text-center">{{ user?.username }}</h1>
+        <p class="ion-text-center">En camino, el Docente ha sido notificado.</p>
+        <ion-button expand="block" color="danger" (click)="cancelarLlegada()">
+          Cancelar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-footer class="bottom-bar">
+  <ion-toolbar>
+    <ion-buttons slot="primary">
+      <ion-button class="btn-home" (click)="goAlmunos()">
+        <ion-icon name="people-outline"></ion-icon>
+        <span>Estudiantes</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
